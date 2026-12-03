@@ -54,9 +54,13 @@ Key tags used and what to tell the examiner:
   - <meta charset="UTF-8">: Allows symbols like ₹ (Rupee) to show properly.
   - <title>: Sets the text on the browser tab.
   - <link rel="stylesheet" href="style.css">: Connects our CSS file.
+- <section id="loginPage"> and <div id="mainWebsite" style="display: none;">
+  When the page loads or refreshes, `#loginPage` is visible first and
+  `#mainWebsite` is hidden (`display: none`). Only after a valid login
+  does JavaScript hide `#loginPage` and show `#mainWebsite`.
 - <header> and <nav>
   Creates the top blue bar with the logo ("EduPass"), navigation links
-  (<a href="#plans">), and a small badge showing the active plan.
+  (<a href="#plans">), a badge showing the active plan, and a Logout button.
 - <section id="...">
   Divides the page into clear parts:
   1. #home      -> Welcome banner (Hero section)
@@ -132,6 +136,19 @@ B) Helper Functions:
      Removes the green `.selected-card` border from all 3 plan cards.
 
 C) Main Interactive Functions:
+   0. `handleLogin(event)` and `logoutUser()`
+      - `handleLogin(event)` runs when the Login Form is submitted.
+      - It checks that a name is typed and the password has at least 4
+        characters.
+      - If valid, it saves the name into `studentFullName`, hides
+        `#loginPage` (`style.display = "none"`), and reveals
+        `#mainWebsite` (`style.display = "block"`).
+      - `logoutUser()` resets everything and brings back `#loginPage`.
+      - IMPORTANT: Why does refreshing always return to the login page?
+        Because we do NOT store login status in `localStorage` or
+        cookies. Every browser refresh reloads the original `index.html`,
+        where `#loginPage` is shown and `#mainWebsite` starts hidden!
+
    1. `selectPlan(planName, price)`
       - Triggered when you click "Select Free", "Select Basic", or
         "Select Pro".
@@ -195,6 +212,11 @@ C) Main Interactive Functions:
 If the examiner asks you to demonstrate how your project works, follow
 these exact steps:
 
+Step 0: Start on the Login Page -> Enter your name and a password (at
+        least 4 characters) and click "Login". Show that the main
+        website opens and your name appears in My Learning Dashboard.
+        (You can also press F5 / Refresh right here to prove that
+        refreshing automatically brings back the Login Page!)
 Step 1: Point to the top bar -> "Right now Plan says None."
 Step 2: Scroll to Courses -> Click "Open Course" on "HTML Basics".
         Show the red error message: it blocks access because no plan
@@ -269,3 +291,10 @@ Q10. Difference between `innerText` and `innerHTML`?
 Ans: `innerText` inserts plain text only, while `innerHTML` can insert
      HTML tags (we used `innerHTML` to insert `<li>...</li>` items into
      the Courses Opened list).
+
+Q11. Why does refreshing the page always return us to the Login Page?
+Ans: In `index.html`, `#loginPage` is visible by default and
+     `#mainWebsite` has `style="display: none;"`. Since we do not save
+     login state in `localStorage` or cookies, refreshing reloads the
+     HTML and resets JavaScript variables, so the Login Page always
+     appears first.

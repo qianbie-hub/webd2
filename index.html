@@ -9,6 +9,30 @@
 </head>
 <body>
 
+    <!-- 0. LOGIN PAGE (Shown first every time the page loads or refreshes) -->
+    <section id="loginPage" class="login-wrapper">
+        <div class="login-box">
+            <h1>EduPass</h1>
+            <p class="login-subtitle">Student Login - Subscription Based Learning</p>
+
+            <form onsubmit="return handleLogin(event)">
+                <label for="loginName">Student Name / Username:</label>
+                <input type="text" id="loginName" placeholder="Enter your name">
+
+                <label for="loginPassword">Password:</label>
+                <input type="password" id="loginPassword" placeholder="Enter password (min 4 chars)">
+
+                <button type="submit" class="btn btn-primary login-btn">Login</button>
+                <p id="loginMessage" class="message-box"></p>
+            </form>
+
+            <p class="login-hint">Demo Tip: Enter any name and a password of at least 4 characters.</p>
+        </div>
+    </section>
+
+    <!-- MAIN WEBSITE (Hidden until the user logs in) -->
+    <div id="mainWebsite" style="display: none;">
+
     <!-- 1. HEADER & NAVIGATION BAR -->
     <header>
         <div class="container header-content">
@@ -20,9 +44,12 @@
                 <a href="#subscribe">Subscribe</a>
                 <a href="#dashboard">My Learning</a>
             </nav>
-            <!-- Shows the active plan in the top bar -->
-            <div class="plan-badge">
-                Plan: <span id="headerPlan">None</span>
+            <!-- Shows the active plan and Logout button in the top bar -->
+            <div class="header-actions">
+                <div class="plan-badge">
+                    Plan: <span id="headerPlan">None</span>
+                </div>
+                <button class="btn-logout" onclick="logoutUser()">Logout</button>
             </div>
         </div>
     </header>
@@ -241,6 +268,9 @@
             <p>EduPass - Subscription Based Learning | 1st Semester Web Development Project</p>
         </div>
     </footer>
+
+    </div>
+    <!-- End of #mainWebsite -->
 
     <!-- Linking our external JavaScript file at the end so HTML loads first -->
     <script src="script.js"></script>

@@ -4,6 +4,64 @@ var currentPlan = "None";
 var currentPrice = 0;
 var openedCourses = [];
 
+// 0. LOGIN & LOGOUT FUNCTIONS
+// Note: Because login state is NOT saved in localStorage or cookies,
+// refreshing the page reloads HTML/JS and always returns to the Login Page.
+function handleLogin(event) {
+    event.preventDefault();
+
+    var username = document.getElementById("loginName").value.trim();
+    var password = document.getElementById("loginPassword").value.trim();
+    var loginMsg = document.getElementById("loginMessage");
+
+    if (username === "") {
+        loginMsg.innerText = "Please enter your name or username.";
+        loginMsg.style.color = "red";
+        return false;
+    }
+
+    if (password.length < 4) {
+        loginMsg.innerText = "Password must be at least 4 characters.";
+        loginMsg.style.color = "red";
+        return false;
+    }
+
+    // Save logged-in student name and open the main website
+    studentFullName = username;
+    document.getElementById("studentName").value = username;
+    document.getElementById("loginPassword").value = "";
+    loginMsg.innerText = "";
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainWebsite").style.display = "block";
+    window.scrollTo(0, 0);
+
+    updateDashboard();
+    return false;
+}
+
+function logoutUser() {
+    // Reset user data and return to the login screen
+    studentFullName = "Guest Student";
+    currentPlan = "None";
+    currentPrice = 0;
+    openedCourses = [];
+
+    clearPlanHighlights();
+    closeLesson();
+    document.getElementById("courseMessage").innerText = "";
+    document.getElementById("formMessage").innerText = "";
+    document.getElementById("loginName").value = "";
+    document.getElementById("loginPassword").value = "";
+    document.getElementById("loginMessage").innerText = "";
+
+    document.getElementById("mainWebsite").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+    window.scrollTo(0, 0);
+
+    updateDashboard();
+}
+
 // Helper function: converts a plan name into a number so we can compare levels easily
 function getPlanRank(planName) {
     if (planName === "Free") {
