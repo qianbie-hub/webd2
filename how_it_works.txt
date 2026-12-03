@@ -1,0 +1,271 @@
+====================================================================
+EDUPASS - SUBSCRIPTION BASED LEARNING WEBSITE
+Complete Project Guide & Explanation (1st Semester Web Development)
+====================================================================
+
+1. WHAT IS THIS PROJECT ABOUT?
+--------------------------------------------------------------------
+This project is a simple front-end website for a "Subscription Based
+Learning" platform called EduPass.
+
+In simple words:
+- Normally, students buy one course at a time.
+- In Subscription-Based Learning (just like Netflix for movies or
+  Spotify for music), a student picks a monthly plan (Free, Basic, or
+  Pro) and gets access to all the courses included in that plan.
+- Higher plans unlock more courses.
+
+This project uses ONLY basic HTML, CSS, and JavaScript (no frameworks,
+no database, no backend server) so it is easy to run and explain in a
+1st semester viva.
+
+
+2. FILES IN THIS PROJECT FOLDER
+--------------------------------------------------------------------
+1) index.html
+   - The main webpage structure (text, buttons, cards, table, form).
+2) style.css
+   - Controls colors, spacing, fonts, borders, and page layout.
+3) script.js
+   - Adds interactivity (selecting a plan, filtering courses, locking/
+     unlocking courses, checking the form, updating the dashboard).
+4) how_it_works.txt
+   - This explanation file.
+
+
+3. HOW TO RUN THE PROJECT
+--------------------------------------------------------------------
+1) Open the project folder (`webd2`).
+2) Double-click on `index.html`.
+3) It will open directly in any web browser (Chrome, Edge, Firefox).
+No internet connection or software installation is required.
+
+
+4. HOW HTML WORKS IN THIS PROJECT (index.html)
+--------------------------------------------------------------------
+HTML stands for HyperText Markup Language. It creates the skeleton
+(content and structure) of the webpage.
+
+Key tags used and what to tell the examiner:
+- <!DOCTYPE html>
+  Tells the browser this document uses modern HTML5.
+- <head> ... </head>
+  Holds page information not shown inside the page body:
+  - <meta charset="UTF-8">: Allows symbols like ₹ (Rupee) to show properly.
+  - <title>: Sets the text on the browser tab.
+  - <link rel="stylesheet" href="style.css">: Connects our CSS file.
+- <header> and <nav>
+  Creates the top blue bar with the logo ("EduPass"), navigation links
+  (<a href="#plans">), and a small badge showing the active plan.
+- <section id="...">
+  Divides the page into clear parts:
+  1. #home      -> Welcome banner (Hero section)
+  2. #plans     -> 3 Subscription Plan cards + a comparison <table>
+  3. #courses   -> Filter buttons + 6 Course cards + hidden Lesson Box
+  4. #subscribe -> Student Subscription <form>
+  5. #dashboard -> My Learning Dashboard showing active plan & courses
+- <table>, <tr>, <th>, <td>
+  Used to draw the Quick Plan Comparison table:
+  - <table> = whole table
+  - <tr> = table row
+  - <th> = table header cell (bold)
+  - <td> = table data cell
+- <form>, <label>, <input>, <select>, <button>
+  Used in the Student Subscription Form so the user can enter their
+  name, email, choose a plan from a dropdown, and submit.
+- <script src="script.js"></script>
+  Placed at the bottom of <body> so all HTML elements load first before
+  JavaScript tries to find and control them.
+
+
+5. HOW CSS WORKS IN THIS PROJECT (style.css)
+--------------------------------------------------------------------
+CSS stands for Cascading Style Sheets. It makes the plain HTML look
+clean, colorful, and organized.
+
+Key CSS concepts used:
+1) Universal Reset (* { margin: 0; padding: 0; box-sizing: border-box; })
+   Removes default browser gaps so spacing is neat everywhere.
+2) Selectors:
+   - Tag selector (example: `body`, `table`, `footer`): styles all tags
+     of that type.
+   - Class selector (example: `.card`, `.btn`, `.tag-pro`): starts with
+     a dot (.) and can be reused on many elements.
+   - Hover effect (example: `.btn-primary:hover`): changes color when
+     the mouse pointer moves over a button.
+3) CSS Box Model:
+   - `padding`: space INSIDE a box (between text and border).
+   - `border`: the outline around a box (for example, `1px solid #cbd5e1`).
+   - `margin`: space OUTSIDE a box (gap between two boxes).
+4) Flexbox (`display: flex; flex-wrap: wrap;`):
+   Used in `.header-content` and `.card-grid` to place items side-by-side
+   in a row, and automatically move them to the next line on smaller
+   screens.
+5) Special Highlight Class (`.selected-card`):
+   JavaScript adds this class to whichever plan card the user clicks,
+   turning its border green so the user sees which plan is active.
+
+
+6. HOW JAVASCRIPT WORKS IN THIS PROJECT (script.js)
+--------------------------------------------------------------------
+JavaScript makes the webpage interactive and smart. Without JavaScript,
+buttons would not do anything.
+
+A) Global Variables (our temporary memory while the page is open):
+   - `studentFullName = "Guest Student"` -> stores the student's name.
+   - `currentPlan = "None"`              -> stores active plan name.
+   - `currentPrice = 0`                  -> stores monthly cost.
+   - `openedCourses = []`                -> an array (list) of courses
+                                            the student has opened.
+
+B) Helper Functions:
+   - `getPlanRank(planName)`
+     Converts plan names into numbers so JavaScript can easily compare
+     which plan is higher:
+       "None"  -> 0
+       "Free"  -> 1
+       "Basic" -> 2
+       "Pro"   -> 3
+   - `getPriceByPlan(planName)`
+     Returns 0 for Free, 499 for Basic, 999 for Pro.
+   - `clearPlanHighlights()`
+     Removes the green `.selected-card` border from all 3 plan cards.
+
+C) Main Interactive Functions:
+   1. `selectPlan(planName, price)`
+      - Triggered when you click "Select Free", "Select Basic", or
+        "Select Pro".
+      - Saves `currentPlan` and `currentPrice`.
+      - Highlights the clicked card in green.
+      - Updates the `<select>` dropdown in the signup form to match.
+      - Calls `updateDashboard()` to update the page text.
+
+   2. `filterCourses(category, clickedButton)`
+      - Triggered when you click "All", "Web Design", "Programming",
+        or "Database".
+      - Uses a `for` loop to check every `.course-card` element's
+        `data-category` attribute.
+      - If it matches (or category is "all"), sets `style.display = "block"`
+        (visible). Otherwise sets `style.display = "none"` (hidden).
+
+   3. `openCourse(courseName, requiredPlan, modulesText)`
+      - Triggered when you click "Open Course".
+      - Compares `getPlanRank(currentPlan)` with `getPlanRank(requiredPlan)`:
+        * If `currentPlan === "None"`: prints a red message asking the
+          user to pick a plan first.
+        * If `userRank < requiredRank`: prints a red message saying the
+          user needs to upgrade (for example, Basic cannot open a Pro course).
+        * Otherwise (access allowed!):
+          - Shows the hidden `#lessonBox` (`style.display = "block"`)
+            with the course title and modules.
+          - Checks with a `for` loop if the course is already in
+            `openedCourses`; if not, adds it using `.push()`.
+          - Calls `updateDashboard()` so it appears under "Courses Opened".
+
+   4. `closeLesson()`
+      - Hides `#lessonBox` again (`style.display = "none"`).
+
+   5. `handleSignup(event)`
+      - Runs when the Student Subscription Form is submitted.
+      - Calls `event.preventDefault()` so the browser does NOT reload
+        the page (if it reloaded, JavaScript variables would reset!).
+      - Checks that the name is not blank and the email contains `@`
+        and `.`.
+      - Saves `studentFullName`, activates the selected plan by calling
+        `selectPlan(...)`, and shows a green welcome message.
+
+   6. `cancelSubscription()`
+      - Resets `currentPlan` to `"None"`, `currentPrice` to `0`, and
+        `openedCourses` to an empty array `[]`.
+      - Removes card highlights, closes the lesson box, and refreshes
+        the dashboard.
+
+   7. `updateDashboard()`
+      - Uses `document.getElementById(...).innerText` to update:
+        * Header plan badge (`#headerPlan`)
+        * Dashboard student name (`#dashName`)
+        * Dashboard active plan (`#dashPlan`)
+        * Dashboard monthly price (`#dashPrice`)
+      - Uses a `for` loop to build `<li>` items inside `#enrolledList`
+        for every opened course.
+
+
+7. STEP-BY-STEP DEMO SCRIPT FOR THE EXAMINER
+--------------------------------------------------------------------
+If the examiner asks you to demonstrate how your project works, follow
+these exact steps:
+
+Step 1: Point to the top bar -> "Right now Plan says None."
+Step 2: Scroll to Courses -> Click "Open Course" on "HTML Basics".
+        Show the red error message: it blocks access because no plan
+        is selected yet.
+Step 3: Scroll to Plans -> Click "Select Basic" (₹499).
+        Show that the Basic card gets a green border and the top bar
+        now says "Plan: Basic".
+Step 4: Test Course Access Control:
+        - Click "Open Course" on "JavaScript Essentials" (Basic Plan).
+          It opens the Lesson Box and adds it to My Learning Dashboard!
+        - Click "Open Course" on "Python Problem Solving" (Pro Plan).
+          It blocks access and asks you to upgrade to Pro!
+Step 5: Test Filter Buttons -> Click "Web Design", "Programming", "All"
+        to show courses filtering instantly.
+Step 6: Scroll to Student Subscription Form -> Type your name and email,
+        choose "Pro Plan", and click "Activate Subscription".
+        Show the dashboard now displays your name, Pro Plan, and ₹999.
+        Now "Python Problem Solving" opens successfully!
+Step 7: Scroll to Dashboard -> Click "Cancel Subscription" to show it
+        resets back to None.
+
+
+8. COMMON VIVA QUESTIONS & SIMPLE ANSWERS
+--------------------------------------------------------------------
+Q1. What is the difference between HTML, CSS, and JavaScript?
+Ans: HTML builds the structure/content (like walls of a house), CSS
+     adds design and colors (like paint and decoration), and JavaScript
+     adds behavior and logic (like electricity and switches).
+
+Q2. What is DOM in JavaScript?
+Ans: DOM stands for Document Object Model. When the browser loads HTML,
+     it creates a tree of elements. JavaScript uses DOM methods like
+     `document.getElementById("dashPlan")` to read or change elements
+     on the page dynamically.
+
+Q3. What is the difference between `id` and `class` in HTML/CSS?
+Ans: An `id` (used with `#` in CSS) is unique for ONE element (e.g.,
+     `id="dashPlan"`). A `class` (used with `.` in CSS) can be shared
+     by MANY elements (e.g., `class="card"` on all cards).
+
+Q4. Why did you put `<script src="script.js"></script>` at the bottom
+    of `<body>` instead of inside `<head>`?
+Ans: Because the browser reads HTML from top to bottom. Putting the
+     script at the bottom ensures all buttons, forms, and text exist
+     before JavaScript tries to access them.
+
+Q5. How do you stop a form from refreshing the page on submit?
+Ans: By calling `event.preventDefault()` inside the `handleSignup`
+     function.
+
+Q6. How does your website decide who can open which course?
+Ans: Each plan is given a number rank in `getPlanRank()` (Free=1,
+     Basic=2, Pro=3). When a user clicks "Open Course", JavaScript
+     checks `if (userRank < requiredRank)`. If true, access is denied;
+     otherwise, the lesson box opens.
+
+Q7. Does this project store data permanently after refreshing?
+Ans: No, because we only used basic front-end HTML, CSS, and JS
+     variables in memory as per our 1st semester syllabus. When the
+     page is refreshed, variables reset to their starting values.
+
+Q8. What is `box-sizing: border-box` in CSS?
+Ans: It ensures that padding and borders are included inside the width
+     we set for a card or input box, so elements do not grow wider
+     than expected.
+
+Q9. What is `display: flex` used for?
+Ans: Flexbox makes it easy to arrange items (like our header links and
+     our 3 plan cards) in a clean horizontal row and wrap them neatly.
+
+Q10. Difference between `innerText` and `innerHTML`?
+Ans: `innerText` inserts plain text only, while `innerHTML` can insert
+     HTML tags (we used `innerHTML` to insert `<li>...</li>` items into
+     the Courses Opened list).
