@@ -4,9 +4,80 @@ var currentPlan = "None";
 var currentPrice = 0;
 var openedCourses = [];
 
+// Helper: saves current data to sessionStorage so all 4 pages share it
+function saveStateToSession() {
+    sessionStorage.setItem("studentFullName", studentFullName);
+    sessionStorage.setItem("currentPlan", currentPlan);
+    sessionStorage.setItem("currentPrice", String(currentPrice));
+    sessionStorage.setItem("openedCourses", JSON.stringify(openedCourses));
+}
+
+// Helper: loads saved data from sessionStorage when moving between pages
+function loadStateFromSession() {
+    var savedName = sessionStorage.getItem("studentFullName");
+    var savedPlan = sessionStorage.getItem("currentPlan");
+    var savedPrice = sessionStorage.getItem("currentPrice");
+    var savedCourses = sessionStorage.getItem("openedCourses");
+
+    if (savedName) {
+        studentFullName = savedName;
+    }
+    if (savedPlan) {
+        currentPlan = savedPlan;
+    }
+    if (savedPrice) {
+        currentPrice = Number(savedPrice);
+    }
+    if (savedCourses) {
+        openedCourses = JSON.parse(savedCourses);
+    }
+}
+
+// Helper: checks if the user pressed Refresh / Reload in the browser
+function isPageReload() {
+    if (window.performance && performance.getEntriesByType) {
+        var entries = performance.getEntriesByType("navigation");
+        if (entries.length > 0 && entries[0].type === "reload") {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Runs automatically when any of the 4 pages finishes loading
+function initPage() {
+    // Every browser refresh clears sessionStorage so the user returns to Login
+    if (isPageReload()) {
+        sessionStorage.clear();
+    }
+
+    var isLoggedIn = sessionStorage.getItem("loggedIn");
+    var loginPage = document.getElementById("loginPage");
+    var mainWebsite = document.getElementById("mainWebsite");
+
+    if (isLoggedIn !== "yes") {
+        // Not logged in: show Login Page on index.html, or redirect there from other pages
+        if (loginPage && mainWebsite) {
+            loginPage.style.display = "flex";
+            mainWebsite.style.display = "none";
+        } else {
+            window.location.href = "index.html";
+        }
+        return;
+    }
+
+    // Logged in: load saved name, plan, and courses
+    loadStateFromSession();
+
+    if (loginPage && mainWebsite) {
+        loginPage.style.display = "none";
+        mainWebsite.style.display = "block";
+    }
+
+    updateUI();
+}
+
 // 0. LOGIN & LOGOUT FUNCTIONS
-// Note: Because login state is NOT saved in localStorage or cookies,
-// refreshing the page reloads HTML/JS and always returns to the Login Page.
 function handleLogin(event) {
     event.preventDefault();
 
@@ -26,9 +97,15 @@ function handleLogin(event) {
         return false;
     }
 
-    // Save logged-in student name and open the main website
+    // Mark user as logged in for this session and save their name
     studentFullName = username;
-    document.getElementById("studentName").value = username;
+    currentPlan = "None";
+    currentPrice = 0;
+    openedCourses = [];
+
+    sessionStorage.setItem("loggedIn", "yes");
+    saveStateToSession();
+
     document.getElementById("loginPassword").value = "";
     loginMsg.innerText = "";
 
@@ -36,30 +113,29 @@ function handleLogin(event) {
     document.getElementById("mainWebsite").style.display = "block";
     window.scrollTo(0, 0);
 
-    updateDashboard();
+    updateUI();
     return false;
 }
 
 function logoutUser() {
-    // Reset user data and return to the login screen
+    sessionStorage.clear();
     studentFullName = "Guest Student";
     currentPlan = "None";
     currentPrice = 0;
     openedCourses = [];
 
-    clearPlanHighlights();
-    closeLesson();
-    document.getElementById("courseMessage").innerText = "";
-    document.getElementById("formMessage").innerText = "";
-    document.getElementById("loginName").value = "";
-    document.getElementById("loginPassword").value = "";
-    document.getElementById("loginMessage").innerText = "";
-
-    document.getElementById("mainWebsite").style.display = "none";
-    document.getElementById("loginPage").style.display = "flex";
-    window.scrollTo(0, 0);
-
-    updateDashboard();
+    // Send user back to index.html Login Page
+    if (document.getElementById("loginPage")) {
+        document.getElementById("loginName").value = "";
+        document.getElementById("loginPassword").value = "";
+        document.getElementById("loginMessage").innerText = "";
+        document.getElementById("mainWebsite").style.display = "none";
+        document.getElementById("loginPage").style.display = "flex";
+        window.scrollTo(0, 0);
+        updateUI();
+    } else {
+        window.location.href = "index.html";
+    }
 }
 
 // Helper function: converts a plan name into a number so we can compare levels easily
@@ -88,44 +164,40 @@ function getPriceByPlan(planName) {
     }
 }
 
-// Removes the green highlight border from all plan cards
+// Removes the green highlight border from all plan cards (when on plans.html)
 function clearPlanHighlights() {
-    document.getElementById("card-Free").classList.remove("selected-card");
-    document.getElementById("card-Basic").classList.remove("selected-card");
-    document.getElementById("card-Pro").classList.remove("selected-card");
+    var freeCard = document.getElementById("card-Free");
+    var basicCard = document.getElementById("card-Basic");
+    var proCard = document.getElementById("card-Pro");
+
+    if (freeCard) freeCard.classList.remove("selected-card");
+    if (basicCard) basicCard.classList.remove("selected-card");
+    if (proCard) proCard.classList.remove("selected-card");
 }
 
 // 1. Called when the user clicks "Select Free", "Select Basic", or "Select Pro"
 function selectPlan(planName, price) {
     currentPlan = planName;
     currentPrice = price;
+    saveStateToSession();
 
-    // Highlight the chosen card
-    clearPlanHighlights();
-    document.getElementById("card-" + planName).classList.add("selected-card");
+    var planMsg = document.getElementById("planMessage");
+    if (planMsg) {
+        planMsg.innerText = planName + " plan is now active! Go to Courses to start learning.";
+        planMsg.style.color = "green";
+    }
 
-    // Also update the dropdown in the Signup Form to match
-    document.getElementById("planSelect").value = planName;
-
-    // Clear old course messages
-    var courseMsg = document.getElementById("courseMessage");
-    courseMsg.innerText = planName + " plan is now active! You can open matching courses below.";
-    courseMsg.style.color = "green";
-
-    // Update the header badge and My Learning dashboard
-    updateDashboard();
+    updateUI();
 }
 
-// 2. Called when the user clicks a course filter button (All, Web Design, Programming, Database)
+// 2. Called when the user clicks a course filter button on courses.html
 function filterCourses(category, clickedButton) {
-    // Update active button style
     var filterBtns = document.getElementsByClassName("btn-filter");
     for (var i = 0; i < filterBtns.length; i++) {
         filterBtns[i].classList.remove("active");
     }
     clickedButton.classList.add("active");
 
-    // Show or hide each course card based on its data-category
     var cards = document.getElementsByClassName("course-card");
     for (var j = 0; j < cards.length; j++) {
         var cardCategory = cards[j].getAttribute("data-category");
@@ -137,27 +209,24 @@ function filterCourses(category, clickedButton) {
     }
 }
 
-// 3. Called when the user clicks "Open Course" on any course card
+// 3. Called when the user clicks "Open Course" on courses.html
 function openCourse(courseName, requiredPlan, modulesText) {
     var msgBox = document.getElementById("courseMessage");
     var userRank = getPlanRank(currentPlan);
     var requiredRank = getPlanRank(requiredPlan);
 
-    // Check if the user has not selected any plan yet
     if (currentPlan === "None") {
-        msgBox.innerText = "Please select a subscription plan first to open " + courseName + ".";
+        msgBox.innerText = "Please select a subscription plan on the Plans page first to open " + courseName + ".";
         msgBox.style.color = "red";
         return;
     }
 
-    // Check if the user's plan level is high enough for this course
     if (userRank < requiredRank) {
         msgBox.innerText = "Your " + currentPlan + " plan cannot open " + courseName + ". Please upgrade to the " + requiredPlan + " plan.";
         msgBox.style.color = "red";
         return;
     }
 
-    // If allowed, show success message and open the Lesson Viewer box
     msgBox.innerText = "Access granted! Now viewing: " + courseName;
     msgBox.style.color = "green";
 
@@ -165,7 +234,6 @@ function openCourse(courseName, requiredPlan, modulesText) {
     document.getElementById("lessonContent").innerText = modulesText;
     document.getElementById("lessonBox").style.display = "block";
 
-    // Add the course to openedCourses list if it is not already there
     var alreadyAdded = false;
     for (var i = 0; i < openedCourses.length; i++) {
         if (openedCourses[i] === courseName) {
@@ -174,19 +242,22 @@ function openCourse(courseName, requiredPlan, modulesText) {
     }
     if (alreadyAdded === false) {
         openedCourses.push(courseName);
+        saveStateToSession();
     }
 
-    updateDashboard();
+    updateUI();
 }
 
-// 4. Called when the user clicks "Close Lesson"
+// 4. Called when the user clicks "Close Lesson" on courses.html
 function closeLesson() {
-    document.getElementById("lessonBox").style.display = "none";
+    var lessonBox = document.getElementById("lessonBox");
+    if (lessonBox) {
+        lessonBox.style.display = "none";
+    }
 }
 
-// 5. Called when the user submits the Student Subscription Form
+// 5. Called when the user submits the Student Subscription Form on plans.html
 function handleSignup(event) {
-    // Prevent the browser from refreshing the page on form submit
     event.preventDefault();
 
     var nameInput = document.getElementById("studentName").value.trim();
@@ -194,7 +265,6 @@ function handleSignup(event) {
     var chosenPlan = document.getElementById("planSelect").value;
     var formMsg = document.getElementById("formMessage");
 
-    // Simple form validation
     if (nameInput === "") {
         formMsg.innerText = "Please enter your full name.";
         formMsg.style.color = "red";
@@ -207,7 +277,6 @@ function handleSignup(event) {
         return false;
     }
 
-    // Save student name and activate chosen plan
     studentFullName = nameInput;
     selectPlan(chosenPlan, getPriceByPlan(chosenPlan));
 
@@ -216,39 +285,68 @@ function handleSignup(event) {
     return false;
 }
 
-// 6. Called when the user clicks "Cancel Subscription" in the dashboard
+// 6. Called when the user clicks "Cancel Subscription" on dashboard.html
 function cancelSubscription() {
     currentPlan = "None";
     currentPrice = 0;
     openedCourses = [];
+    saveStateToSession();
 
-    clearPlanHighlights();
-    closeLesson();
+    var dashMsg = document.getElementById("dashMessage");
+    if (dashMsg) {
+        dashMsg.innerText = "Subscription cancelled. Visit Plans to choose a new plan.";
+        dashMsg.style.color = "red";
+    }
 
-    var courseMsg = document.getElementById("courseMessage");
-    courseMsg.innerText = "Subscription cancelled. Select a plan to continue learning.";
-    courseMsg.style.color = "red";
-
-    document.getElementById("formMessage").innerText = "";
-    updateDashboard();
+    updateUI();
 }
 
-// 7. Updates all visible text in the Header and My Learning Dashboard
-function updateDashboard() {
-    document.getElementById("headerPlan").innerText = currentPlan;
-    document.getElementById("dashName").innerText = studentFullName;
-    document.getElementById("dashPlan").innerText = currentPlan;
-    document.getElementById("dashPrice").innerText = "₹" + currentPrice;
+// 7. Updates visible elements on whichever page is currently open
+function updateUI() {
+    var headerPlan = document.getElementById("headerPlan");
+    if (headerPlan) {
+        headerPlan.innerText = currentPlan;
+    }
 
+    // Highlight active plan card & sync form inputs if on plans.html
+    clearPlanHighlights();
+    var activeCard = document.getElementById("card-" + currentPlan);
+    if (activeCard) {
+        activeCard.classList.add("selected-card");
+    }
+
+    var planSelect = document.getElementById("planSelect");
+    if (planSelect && currentPlan !== "None") {
+        planSelect.value = currentPlan;
+    }
+
+    var studentNameInput = document.getElementById("studentName");
+    if (studentNameInput && studentNameInput.value === "" && studentFullName !== "Guest Student") {
+        studentNameInput.value = studentFullName;
+    }
+
+    // Update Dashboard details if on dashboard.html
+    var dashName = document.getElementById("dashName");
+    var dashPlan = document.getElementById("dashPlan");
+    var dashPrice = document.getElementById("dashPrice");
     var listElement = document.getElementById("enrolledList");
 
-    if (openedCourses.length === 0) {
-        listElement.innerHTML = "<li>No courses opened yet.</li>";
-    } else {
-        var htmlItems = "";
-        for (var i = 0; i < openedCourses.length; i++) {
-            htmlItems += "<li>" + openedCourses[i] + "</li>";
+    if (dashName) dashName.innerText = studentFullName;
+    if (dashPlan) dashPlan.innerText = currentPlan;
+    if (dashPrice) dashPrice.innerText = "₹" + currentPrice;
+
+    if (listElement) {
+        if (openedCourses.length === 0) {
+            listElement.innerHTML = "<li>No courses opened yet.</li>";
+        } else {
+            var htmlItems = "";
+            for (var i = 0; i < openedCourses.length; i++) {
+                htmlItems += "<li>" + openedCourses[i] + "</li>";
+            }
+            listElement.innerHTML = htmlItems;
         }
-        listElement.innerHTML = htmlItems;
     }
 }
+
+// Run page setup immediately when script loads
+initPage();

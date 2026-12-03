@@ -103,8 +103,10 @@ nav a {
     font-size: 15px;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active-nav {
     text-decoration: underline;
+    font-weight: bold;
 }
 
 .header-actions {

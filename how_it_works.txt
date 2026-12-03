@@ -22,14 +22,23 @@ no database, no backend server) so it is easy to run and explain in a
 
 2. FILES IN THIS PROJECT FOLDER
 --------------------------------------------------------------------
+This website has 4 separate HTML webpages linked by the navigation bar:
 1) index.html
-   - The main webpage structure (text, buttons, cards, table, form).
-2) style.css
-   - Controls colors, spacing, fonts, borders, and page layout.
-3) script.js
-   - Adds interactivity (selecting a plan, filtering courses, locking/
-     unlocking courses, checking the form, updating the dashboard).
-4) how_it_works.txt
+   - Login Page (shown first on load or refresh) + Home Page.
+2) plans.html
+   - Subscription Plans (Free, Basic, Pro), Comparison Table, and the
+     Student Subscription Form.
+3) courses.html
+   - Courses Catalog with Subject Filter buttons and the Lesson Viewer.
+4) dashboard.html
+   - My Learning Dashboard showing Student Name, Active Plan, Monthly
+     Price, Opened Courses, and Cancel Subscription button.
+5) style.css
+   - Controls colors, spacing, fonts, borders, and layout for all 4 pages.
+6) script.js
+   - Shared JavaScript for all 4 pages (login/logout, sessionStorage,
+     plan selection, course locking/unlocking, form check, dashboard).
+7) how_it_works.txt
    - This explanation file.
 
 
@@ -55,9 +64,14 @@ Key tags used and what to tell the examiner:
   - <title>: Sets the text on the browser tab.
   - <link rel="stylesheet" href="style.css">: Connects our CSS file.
 - <section id="loginPage"> and <div id="mainWebsite" style="display: none;">
-  When the page loads or refreshes, `#loginPage` is visible first and
+  When `index.html` loads or refreshes, `#loginPage` is visible first and
   `#mainWebsite` is hidden (`display: none`). Only after a valid login
   does JavaScript hide `#loginPage` and show `#mainWebsite`.
+- Multi-Page Navigation (`<nav>`)
+  All 4 pages (`index.html`, `plans.html`, `courses.html`, `dashboard.html`)
+  share the same header and footer so users can move between pages easily.
+  The current page link gets `class="active-nav"` so it looks bold and
+  underlined.
 - <header> and <nav>
   Creates the top blue bar with the logo ("EduPass"), navigation links
   (<a href="#plans">), a badge showing the active plan, and a Logout button.
@@ -115,12 +129,20 @@ Key CSS concepts used:
 JavaScript makes the webpage interactive and smart. Without JavaScript,
 buttons would not do anything.
 
-A) Global Variables (our temporary memory while the page is open):
-   - `studentFullName = "Guest Student"` -> stores the student's name.
-   - `currentPlan = "None"`              -> stores active plan name.
-   - `currentPrice = 0`                  -> stores monthly cost.
-   - `openedCourses = []`                -> an array (list) of courses
-                                            the student has opened.
+A) Sharing Data Across 4 Pages + Resetting on Refresh:
+   - Normally, when you go from `index.html` to `plans.html`, JavaScript
+     variables reset. So we use `sessionStorage` (`saveStateToSession()`
+     and `loadStateFromSession()`) to pass `loggedIn`, `studentFullName`,
+     `currentPlan`, `currentPrice`, and `openedCourses` across all 4 pages.
+   - `initPage()` runs automatically when any of the 4 pages loads:
+     * First, `isPageReload()` checks if the browser Refresh button (F5)
+       was pressed. If yes, `sessionStorage.clear()` runs so the user is
+       always sent back to the Login Page (`index.html`).
+     * Next, if `loggedIn !== "yes"`, any user opening `plans.html`,
+       `courses.html`, or `dashboard.html` directly is redirected to
+       `index.html` (Login Page).
+     * Otherwise, the saved name/plan/courses load and `updateUI()`
+       updates the page.
 
 B) Helper Functions:
    - `getPlanRank(planName)`
@@ -273,10 +295,13 @@ Ans: Each plan is given a number rank in `getPlanRank()` (Free=1,
      checks `if (userRank < requiredRank)`. If true, access is denied;
      otherwise, the lesson box opens.
 
-Q7. Does this project store data permanently after refreshing?
-Ans: No, because we only used basic front-end HTML, CSS, and JS
-     variables in memory as per our 1st semester syllabus. When the
-     page is refreshed, variables reset to their starting values.
+Q7. How do all 4 pages remember the user's plan, and why does refresh
+    still send us back to Login?
+Ans: We use `sessionStorage` so moving between `index.html`,
+     `plans.html`, `courses.html`, and `dashboard.html` remembers the
+     student's name, plan, and opened courses. On page load, `initPage()`
+     checks `isPageReload()`; if the user refreshed the browser,
+     `sessionStorage.clear()` runs and sends them back to the Login Page.
 
 Q8. What is `box-sizing: border-box` in CSS?
 Ans: It ensures that padding and borders are included inside the width
@@ -292,9 +317,7 @@ Ans: `innerText` inserts plain text only, while `innerHTML` can insert
      HTML tags (we used `innerHTML` to insert `<li>...</li>` items into
      the Courses Opened list).
 
-Q11. Why does refreshing the page always return us to the Login Page?
-Ans: In `index.html`, `#loginPage` is visible by default and
-     `#mainWebsite` has `style="display: none;"`. Since we do not save
-     login state in `localStorage` or cookies, refreshing reloads the
-     HTML and resets JavaScript variables, so the Login Page always
-     appears first.
+Q11. Why does refreshing any of the 4 pages return us to the Login Page?
+Ans: Because `initPage()` checks `isPageReload()` every time a page loads.
+     If the page was refreshed, it clears `sessionStorage` and redirects
+     to `index.html`, where `#loginPage` is shown by default.

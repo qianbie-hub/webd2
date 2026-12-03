@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPass - Courses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION BAR -->
+    <header>
+        <div class="container header-content">
+            <h1 class="logo">EduPass</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="plans.html">Plans</a>
+                <a href="courses.html" class="active-nav">Courses</a>
+                <a href="dashboard.html">My Learning</a>
+            </nav>
+            <div class="header-actions">
+                <div class="plan-badge">
+                    Plan: <span id="headerPlan">None</span>
+                </div>
+                <button class="btn-logout" onclick="logoutUser()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- COURSES SECTION -->
+    <section id="courses" class="section light-bg">
+        <div class="container">
+            <h2 class="section-title">Available Courses</h2>
+            <p class="section-subtitle">Filter by subject and click "Open Course" to start learning.</p>
+
+            <!-- Category Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="btn-filter active" onclick="filterCourses('all', this)">All</button>
+                <button class="btn-filter" onclick="filterCourses('web', this)">Web Design</button>
+                <button class="btn-filter" onclick="filterCourses('coding', this)">Programming</button>
+                <button class="btn-filter" onclick="filterCourses('database', this)">Database</button>
+            </div>
+
+            <!-- Message Box for Course Access Feedback -->
+            <p id="courseMessage" class="message-box"></p>
+
+            <!-- Course Cards -->
+            <div class="card-grid">
+                <div class="card course-card" data-category="web">
+                    <span class="tag tag-free">Free</span>
+                    <h3>HTML Basics</h3>
+                    <p>Learn headings, links, tables, lists, and forms from scratch.</p>
+                    <button class="btn btn-secondary" onclick="openCourse('HTML Basics', 'Free', 'Module 1: Tags & Structure | Module 2: Links & Images | Module 3: Tables & Forms')">Open Course</button>
+                </div>
+
+                <div class="card course-card" data-category="web">
+                    <span class="tag tag-free">Free</span>
+                    <h3>CSS Styling</h3>
+                    <p>Style your web pages using colors, fonts, borders, and layouts.</p>
+                    <button class="btn btn-secondary" onclick="openCourse('CSS Styling', 'Free', 'Module 1: Colors & Text | Module 2: Box Model | Module 3: Flexbox Basics')">Open Course</button>
+                </div>
+
+                <div class="card course-card" data-category="coding">
+                    <span class="tag tag-basic">Basic Plan</span>
+                    <h3>JavaScript Essentials</h3>
+                    <p>Make web pages interactive with variables, functions, and events.</p>
+                    <button class="btn btn-secondary" onclick="openCourse('JavaScript Essentials', 'Basic', 'Module 1: Variables & Conditions | Module 2: Functions | Module 3: DOM Manipulation')">Open Course</button>
+                </div>
+
+                <div class="card course-card" data-category="database">
+                    <span class="tag tag-basic">Basic Plan</span>
+                    <h3>SQL Fundamentals</h3>
+                    <p>Store, search, and manage data using simple database queries.</p>
+                    <button class="btn btn-secondary" onclick="openCourse('SQL Fundamentals', 'Basic', 'Module 1: Creating Tables | Module 2: SELECT & WHERE | Module 3: Updating Data')">Open Course</button>
+                </div>
+
+                <div class="card course-card" data-category="coding">
+                    <span class="tag tag-pro">Pro Plan</span>
+                    <h3>Python Problem Solving</h3>
+                    <p>Write clean programs using loops, lists, and functions in Python.</p>
+                    <button class="btn btn-secondary" onclick="openCourse('Python Problem Solving', 'Pro', 'Module 1: Loops & Logic | Module 2: Lists & Dictionaries | Module 3: Mini Project')">Open Course</button>
+                </div>
+
+                <div class="card course-card" data-category="web">
+                    <span class="tag tag-pro">Pro Plan</span>
+                    <h3>Complete Web Project</h3>
+                    <p>Combine HTML, CSS, and JavaScript to build real websites.</p>
+                    <button class="btn btn-secondary" onclick="openCourse('Complete Web Project', 'Pro', 'Module 1: Planning Layout | Module 2: Styling UI | Module 3: Adding JS Logic')">Open Course</button>
+                </div>
+            </div>
+
+            <!-- Lesson Viewer Box (Hidden by default, shown via JS when a course is unlocked) -->
+            <div id="lessonBox" class="lesson-box" style="display: none;">
+                <h3 id="lessonTitle">Course Title</h3>
+                <p id="lessonContent">Course modules will appear here.</p>
+                <button class="btn btn-primary" onclick="closeLesson()">Close Lesson</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>EduPass - Subscription Based Learning | 1st Semester Web Development Project</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

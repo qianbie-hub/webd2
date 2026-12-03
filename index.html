@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduPass - Subscription Based Learning</title>
+    <title>EduPass - Home &amp; Login</title>
     <!-- Linking our external CSS file -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -33,241 +33,72 @@
     <!-- MAIN WEBSITE (Hidden until the user logs in) -->
     <div id="mainWebsite" style="display: none;">
 
-    <!-- 1. HEADER & NAVIGATION BAR -->
-    <header>
-        <div class="container header-content">
-            <h1 class="logo">EduPass</h1>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#plans">Plans</a>
-                <a href="#courses">Courses</a>
-                <a href="#subscribe">Subscribe</a>
-                <a href="#dashboard">My Learning</a>
-            </nav>
-            <!-- Shows the active plan and Logout button in the top bar -->
-            <div class="header-actions">
-                <div class="plan-badge">
-                    Plan: <span id="headerPlan">None</span>
-                </div>
-                <button class="btn-logout" onclick="logoutUser()">Logout</button>
-            </div>
-        </div>
-    </header>
-
-    <!-- 2. HERO / HOME SECTION -->
-    <section id="home" class="hero">
-        <div class="container">
-            <h2>Learn New Skills With One Simple Subscription</h2>
-            <p>
-                Instead of buying expensive courses one by one, choose a monthly plan
-                and unlock beginner to advanced lessons in Web Design, Coding, and Databases.
-            </p>
-            <a href="#plans" class="btn btn-primary">View Subscription Plans</a>
-            <a href="#courses" class="btn btn-secondary">Browse Courses</a>
-        </div>
-    </section>
-
-    <!-- 3. SUBSCRIPTION PLANS SECTION -->
-    <section id="plans" class="section">
-        <div class="container">
-            <h2 class="section-title">Choose Your Learning Plan</h2>
-            <p class="section-subtitle">Click any plan below to activate it instantly.</p>
-
-            <!-- 3 Plan Cards -->
-            <div class="card-grid">
-                <div class="card" id="card-Free">
-                    <h3>Free Trial</h3>
-                    <p class="price">₹0 <span>/ month</span></p>
-                    <ul>
-                        <li>Access to Free Starter Courses</li>
-                        <li>Basic Reading Notes</li>
-                        <li>No Credit Card Needed</li>
-                    </ul>
-                    <button class="btn btn-primary" onclick="selectPlan('Free', 0)">Select Free</button>
-                </div>
-
-                <div class="card featured" id="card-Basic">
-                    <h3>Basic Plan</h3>
-                    <p class="price">₹499 <span>/ month</span></p>
-                    <ul>
-                        <li>All Free + Basic Courses</li>
-                        <li>Practice Quizzes Included</li>
-                        <li>Email Doubt Support</li>
-                    </ul>
-                    <button class="btn btn-primary" onclick="selectPlan('Basic', 499)">Select Basic</button>
-                </div>
-
-                <div class="card" id="card-Pro">
-                    <h3>Pro Plan</h3>
-                    <p class="price">₹999 <span>/ month</span></p>
-                    <ul>
-                        <li>Unlock All Courses (Free, Basic &amp; Pro)</li>
-                        <li>Downloadable Notes &amp; Certificates</li>
-                        <li>1-on-1 Mentor Support</li>
-                    </ul>
-                    <button class="btn btn-primary" onclick="selectPlan('Pro', 999)">Select Pro</button>
+        <!-- 1. HEADER & NAVIGATION BAR -->
+        <header>
+            <div class="container header-content">
+                <h1 class="logo">EduPass</h1>
+                <nav>
+                    <a href="index.html" class="active-nav">Home</a>
+                    <a href="plans.html">Plans</a>
+                    <a href="courses.html">Courses</a>
+                    <a href="dashboard.html">My Learning</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="plan-badge">
+                        Plan: <span id="headerPlan">None</span>
+                    </div>
+                    <button class="btn-logout" onclick="logoutUser()">Logout</button>
                 </div>
             </div>
+        </header>
 
-            <!-- Simple HTML Table Comparing Plans -->
-            <h3 class="table-heading">Quick Plan Comparison</h3>
-            <table>
-                <tr>
-                    <th>Feature</th>
-                    <th>Free Trial</th>
-                    <th>Basic Plan</th>
-                    <th>Pro Plan</th>
-                </tr>
-                <tr>
-                    <td>Monthly Price</td>
-                    <td>₹0</td>
-                    <td>₹499</td>
-                    <td>₹999</td>
-                </tr>
-                <tr>
-                    <td>Courses Included</td>
-                    <td>2 Free Courses</td>
-                    <td>4 Courses</td>
-                    <td>All 6 Courses</td>
-                </tr>
-                <tr>
-                    <td>Completion Certificate</td>
-                    <td>No</td>
-                    <td>No</td>
-                    <td>Yes</td>
-                </tr>
-                <tr>
-                    <td>Mentor Doubt Support</td>
-                    <td>No</td>
-                    <td>Email Only</td>
-                    <td>1-on-1 Live Help</td>
-                </tr>
-            </table>
-        </div>
-    </section>
-
-    <!-- 4. COURSES SECTION -->
-    <section id="courses" class="section light-bg">
-        <div class="container">
-            <h2 class="section-title">Available Courses</h2>
-            <p class="section-subtitle">Filter by subject and click "Open Course" to start learning.</p>
-
-            <!-- Category Filter Buttons -->
-            <div class="filter-buttons">
-                <button class="btn-filter active" onclick="filterCourses('all', this)">All</button>
-                <button class="btn-filter" onclick="filterCourses('web', this)">Web Design</button>
-                <button class="btn-filter" onclick="filterCourses('coding', this)">Programming</button>
-                <button class="btn-filter" onclick="filterCourses('database', this)">Database</button>
+        <!-- 2. HERO / HOME SECTION -->
+        <section class="hero">
+            <div class="container">
+                <h2>Learn New Skills With One Simple Subscription</h2>
+                <p>
+                    Instead of buying expensive courses one by one, choose a monthly plan
+                    and unlock beginner to advanced lessons in Web Design, Coding, and Databases.
+                </p>
+                <a href="plans.html" class="btn btn-primary">View Subscription Plans</a>
+                <a href="courses.html" class="btn btn-secondary">Browse Courses</a>
             </div>
+        </section>
 
-            <!-- Message Box for Course Access Feedback -->
-            <p id="courseMessage" class="message-box"></p>
+        <!-- 3. HOW IT WORKS OVERVIEW -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">How EduPass Works</h2>
+                <p class="section-subtitle">Three simple steps to start learning today.</p>
 
-            <!-- Course Cards -->
-            <div class="card-grid">
-                <div class="card course-card" data-category="web">
-                    <span class="tag tag-free">Free</span>
-                    <h3>HTML Basics</h3>
-                    <p>Learn headings, links, tables, lists, and forms from scratch.</p>
-                    <button class="btn btn-secondary" onclick="openCourse('HTML Basics', 'Free', 'Module 1: Tags & Structure | Module 2: Links & Images | Module 3: Tables & Forms')">Open Course</button>
-                </div>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>1. Pick a Plan</h3>
+                        <p>Choose Free, Basic (₹499), or Pro (₹999) on the Plans page.</p>
+                        <a href="plans.html" class="btn btn-secondary">Go to Plans</a>
+                    </div>
 
-                <div class="card course-card" data-category="web">
-                    <span class="tag tag-free">Free</span>
-                    <h3>CSS Styling</h3>
-                    <p>Style your web pages using colors, fonts, borders, and layouts.</p>
-                    <button class="btn btn-secondary" onclick="openCourse('CSS Styling', 'Free', 'Module 1: Colors & Text | Module 2: Box Model | Module 3: Flexbox Basics')">Open Course</button>
-                </div>
+                    <div class="card">
+                        <h3>2. Open Courses</h3>
+                        <p>Filter subjects and unlock courses included in your active plan.</p>
+                        <a href="courses.html" class="btn btn-secondary">Go to Courses</a>
+                    </div>
 
-                <div class="card course-card" data-category="coding">
-                    <span class="tag tag-basic">Basic Plan</span>
-                    <h3>JavaScript Essentials</h3>
-                    <p>Make web pages interactive with variables, functions, and events.</p>
-                    <button class="btn btn-secondary" onclick="openCourse('JavaScript Essentials', 'Basic', 'Module 1: Variables & Conditions | Module 2: Functions | Module 3: DOM Manipulation')">Open Course</button>
-                </div>
-
-                <div class="card course-card" data-category="database">
-                    <span class="tag tag-basic">Basic Plan</span>
-                    <h3>SQL Fundamentals</h3>
-                    <p>Store, search, and manage data using simple database queries.</p>
-                    <button class="btn btn-secondary" onclick="openCourse('SQL Fundamentals', 'Basic', 'Module 1: Creating Tables | Module 2: SELECT & WHERE | Module 3: Updating Data')">Open Course</button>
-                </div>
-
-                <div class="card course-card" data-category="coding">
-                    <span class="tag tag-pro">Pro Plan</span>
-                    <h3>Python Problem Solving</h3>
-                    <p>Write clean programs using loops, lists, and functions in Python.</p>
-                    <button class="btn btn-secondary" onclick="openCourse('Python Problem Solving', 'Pro', 'Module 1: Loops & Logic | Module 2: Lists & Dictionaries | Module 3: Mini Project')">Open Course</button>
-                </div>
-
-                <div class="card course-card" data-category="web">
-                    <span class="tag tag-pro">Pro Plan</span>
-                    <h3>Complete Web Project</h3>
-                    <p>Combine HTML, CSS, and JavaScript to build real websites.</p>
-                    <button class="btn btn-secondary" onclick="openCourse('Complete Web Project', 'Pro', 'Module 1: Planning Layout | Module 2: Styling UI | Module 3: Adding JS Logic')">Open Course</button>
+                    <div class="card">
+                        <h3>3. Track Progress</h3>
+                        <p>Check your active plan and opened courses in My Learning.</p>
+                        <a href="dashboard.html" class="btn btn-secondary">Go to Dashboard</a>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Lesson Viewer Box (Hidden by default, shown via JS when a course is unlocked) -->
-            <div id="lessonBox" class="lesson-box" style="display: none;">
-                <h3 id="lessonTitle">Course Title</h3>
-                <p id="lessonContent">Course modules will appear here.</p>
-                <button class="btn btn-primary" onclick="closeLesson()">Close Lesson</button>
+        <!-- FOOTER -->
+        <footer>
+            <div class="container">
+                <p>EduPass - Subscription Based Learning | 1st Semester Web Development Project</p>
             </div>
-        </div>
-    </section>
-
-    <!-- 5. SUBSCRIPTION SIGN-UP FORM -->
-    <section id="subscribe" class="section">
-        <div class="container">
-            <h2 class="section-title">Student Subscription Form</h2>
-            <p class="section-subtitle">Enter your details to register and activate your plan.</p>
-
-            <form class="signup-form" onsubmit="return handleSignup(event)">
-                <label for="studentName">Full Name:</label>
-                <input type="text" id="studentName" placeholder="Enter your name">
-
-                <label for="studentEmail">Email Address:</label>
-                <input type="text" id="studentEmail" placeholder="Enter your email">
-
-                <label for="planSelect">Choose Plan:</label>
-                <select id="planSelect">
-                    <option value="Free">Free Trial (₹0 / month)</option>
-                    <option value="Basic">Basic Plan (₹499 / month)</option>
-                    <option value="Pro">Pro Plan (₹999 / month)</option>
-                </select>
-
-                <button type="submit" class="btn btn-primary">Activate Subscription</button>
-                <p id="formMessage" class="message-box"></p>
-            </form>
-        </div>
-    </section>
-
-    <!-- 6. MY LEARNING DASHBOARD -->
-    <section id="dashboard" class="section light-bg">
-        <div class="container">
-            <h2 class="section-title">My Learning Dashboard</h2>
-            <div class="dashboard-box">
-                <p><strong>Student Name:</strong> <span id="dashName">Guest Student</span></p>
-                <p><strong>Active Plan:</strong> <span id="dashPlan">None</span></p>
-                <p><strong>Monthly Price:</strong> <span id="dashPrice">₹0</span></p>
-
-                <p><strong>Courses Opened:</strong></p>
-                <ul id="enrolledList">
-                    <li>No courses opened yet.</li>
-                </ul>
-
-                <button class="btn btn-danger" onclick="cancelSubscription()">Cancel Subscription</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. FOOTER -->
-    <footer>
-        <div class="container">
-            <p>EduPass - Subscription Based Learning | 1st Semester Web Development Project</p>
-        </div>
-    </footer>
+        </footer>
 
     </div>
     <!-- End of #mainWebsite -->

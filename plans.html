@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPass - Subscription Plans</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION BAR -->
+    <header>
+        <div class="container header-content">
+            <h1 class="logo">EduPass</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="plans.html" class="active-nav">Plans</a>
+                <a href="courses.html">Courses</a>
+                <a href="dashboard.html">My Learning</a>
+            </nav>
+            <div class="header-actions">
+                <div class="plan-badge">
+                    Plan: <span id="headerPlan">None</span>
+                </div>
+                <button class="btn-logout" onclick="logoutUser()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUBSCRIPTION PLANS SECTION -->
+    <section id="plans" class="section">
+        <div class="container">
+            <h2 class="section-title">Choose Your Learning Plan</h2>
+            <p class="section-subtitle">Click any plan below to activate it instantly.</p>
+
+            <!-- 3 Plan Cards -->
+            <div class="card-grid">
+                <div class="card" id="card-Free">
+                    <h3>Free Trial</h3>
+                    <p class="price">₹0 <span>/ month</span></p>
+                    <ul>
+                        <li>Access to Free Starter Courses</li>
+                        <li>Basic Reading Notes</li>
+                        <li>No Credit Card Needed</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('Free', 0)">Select Free</button>
+                </div>
+
+                <div class="card featured" id="card-Basic">
+                    <h3>Basic Plan</h3>
+                    <p class="price">₹499 <span>/ month</span></p>
+                    <ul>
+                        <li>All Free + Basic Courses</li>
+                        <li>Practice Quizzes Included</li>
+                        <li>Email Doubt Support</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('Basic', 499)">Select Basic</button>
+                </div>
+
+                <div class="card" id="card-Pro">
+                    <h3>Pro Plan</h3>
+                    <p class="price">₹999 <span>/ month</span></p>
+                    <ul>
+                        <li>Unlock All Courses (Free, Basic &amp; Pro)</li>
+                        <li>Downloadable Notes &amp; Certificates</li>
+                        <li>1-on-1 Mentor Support</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('Pro', 999)">Select Pro</button>
+                </div>
+            </div>
+
+            <p id="planMessage" class="message-box"></p>
+
+            <!-- Simple HTML Table Comparing Plans -->
+            <h3 class="table-heading">Quick Plan Comparison</h3>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Free Trial</th>
+                    <th>Basic Plan</th>
+                    <th>Pro Plan</th>
+                </tr>
+                <tr>
+                    <td>Monthly Price</td>
+                    <td>₹0</td>
+                    <td>₹499</td>
+                    <td>₹999</td>
+                </tr>
+                <tr>
+                    <td>Courses Included</td>
+                    <td>2 Free Courses</td>
+                    <td>4 Courses</td>
+                    <td>All 6 Courses</td>
+                </tr>
+                <tr>
+                    <td>Completion Certificate</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Mentor Doubt Support</td>
+                    <td>No</td>
+                    <td>Email Only</td>
+                    <td>1-on-1 Live Help</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- SUBSCRIPTION SIGN-UP FORM -->
+    <section id="subscribe" class="section light-bg">
+        <div class="container">
+            <h2 class="section-title">Student Subscription Form</h2>
+            <p class="section-subtitle">Enter your details to register and activate your plan.</p>
+
+            <form class="signup-form" onsubmit="return handleSignup(event)">
+                <label for="studentName">Full Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your name">
+
+                <label for="studentEmail">Email Address:</label>
+                <input type="text" id="studentEmail" placeholder="Enter your email">
+
+                <label for="planSelect">Choose Plan:</label>
+                <select id="planSelect">
+                    <option value="Free">Free Trial (₹0 / month)</option>
+                    <option value="Basic">Basic Plan (₹499 / month)</option>
+                    <option value="Pro">Pro Plan (₹999 / month)</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">Activate Subscription</button>
+                <p id="formMessage" class="message-box"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>EduPass - Subscription Based Learning | 1st Semester Web Development Project</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

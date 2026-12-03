@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPass - My Learning Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION BAR -->
+    <header>
+        <div class="container header-content">
+            <h1 class="logo">EduPass</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="plans.html">Plans</a>
+                <a href="courses.html">Courses</a>
+                <a href="dashboard.html" class="active-nav">My Learning</a>
+            </nav>
+            <div class="header-actions">
+                <div class="plan-badge">
+                    Plan: <span id="headerPlan">None</span>
+                </div>
+                <button class="btn-logout" onclick="logoutUser()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MY LEARNING DASHBOARD -->
+    <section id="dashboard" class="section light-bg">
+        <div class="container">
+            <h2 class="section-title">My Learning Dashboard</h2>
+            <p class="section-subtitle">View your active subscription and opened courses.</p>
+
+            <div class="dashboard-box">
+                <p><strong>Student Name:</strong> <span id="dashName">Guest Student</span></p>
+                <p><strong>Active Plan:</strong> <span id="dashPlan">None</span></p>
+                <p><strong>Monthly Price:</strong> <span id="dashPrice">₹0</span></p>
+
+                <p><strong>Courses Opened:</strong></p>
+                <ul id="enrolledList">
+                    <li>No courses opened yet.</li>
+                </ul>
+
+                <p id="dashMessage" class="message-box"></p>
+
+                <a href="plans.html" class="btn btn-primary">Change Plan</a>
+                <a href="courses.html" class="btn btn-secondary">Browse Courses</a>
+                <button class="btn btn-danger" onclick="cancelSubscription()">Cancel Subscription</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>EduPass - Subscription Based Learning | 1st Semester Web Development Project</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
